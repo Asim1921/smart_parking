@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    @apply border-custom-darkGray;
+  }
+  
+  body {
+    @apply bg-custom-dark text-custom-lightGray font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-custom-cyan focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-custom-dark;
+  }
+  
+  .btn-primary {
+    @apply btn bg-custom-cyan text-custom-dark hover:bg-custom-cyan/90 h-10 py-2 px-4;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-custom-darkGray text-custom-lightGray hover:bg-custom-darkGray/80 h-10 py-2 px-4;
+  }
+  
+  .btn-outline {
+    @apply btn border border-custom-cyan text-custom-cyan hover:bg-custom-cyan hover:text-custom-dark h-10 py-2 px-4;
+  }
+  
+  .btn-ghost {
+    @apply btn hover:bg-custom-darkGray hover:text-custom-lightGray h-10 py-2 px-4;
+  }
+  
+  .btn-sm {
+    @apply h-9 px-3 text-xs;
+  }
+  
+  .btn-lg {
+    @apply h-11 px-8 text-base;
+  }
+  
+  .input {
+    @apply flex h-10 w-full rounded-md border border-custom-darkGray bg-custom-dark px-3 py-2 text-sm text-custom-lightGray placeholder:text-custom-lightGray/60 focus:outline-none focus:ring-2 focus:ring-custom-cyan focus:ring-offset-2 focus:ring-offset-custom-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  /* Date and Time Input Styling */
+  input[type="date"],
+  input[type="time"] {
+    @apply relative;
+    color-scheme: dark;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+  
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    @apply cursor-pointer opacity-70 hover:opacity-100;
+    filter: invert(1);
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  input[type="date"]::-webkit-datetime-edit,
+  input[type="time"]::-webkit-datetime-edit {
+    @apply text-custom-lightGray;
+  }
+  
+  input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+    @apply text-custom-lightGray;
+  }
+  
+  input[type="date"]::-webkit-datetime-edit-text,
+  input[type="time"]::-webkit-datetime-edit-text {
+    @apply text-custom-lightGray;
+  }
+  
+  input[type="date"]::-webkit-datetime-edit-month-field,
+  input[type="date"]::-webkit-datetime-edit-day-field,
+  input[type="date"]::-webkit-datetime-edit-year-field,
+  input[type="time"]::-webkit-datetime-edit-hour-field,
+  input[type="time"]::-webkit-datetime-edit-minute-field {
+    @apply text-custom-lightGray;
+  }
+  
+  .card {
+    @apply rounded-lg border border-custom-darkGray bg-custom-darkGray/50 p-6 shadow-lg;
+  }
+  
+  .slot-card {
+    @apply relative flex h-20 w-20 items-center justify-center rounded-lg border-2 transition-all duration-200 cursor-pointer;
+  }
+  
+  .slot-available {
+    @apply border-green-500 bg-green-500/20 text-green-400 hover:bg-green-500/30;
+  }
+  
+  .slot-occupied {
+    @apply border-red-500 bg-red-500/20 text-red-400;
+  }
+  
+  .slot-reserved {
+    @apply border-yellow-500 bg-yellow-500/10 text-yellow-400;
+  }
+  
+  .slot-reserved-others {
+    @apply border-orange-500 bg-orange-500/10 text-orange-400;
+  }
+  
+  .slot-vip {
+    @apply ring-2 ring-purple-500/50;
+  }
+  
+  .slot-handicapped {
+    @apply ring-2 ring-blue-500/50;
+  }
+  
+  .notification-badge {
+    @apply absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white;
+  }
+  
+  .loading-spinner {
+    @apply animate-spin rounded-full h-8 w-8 border-b-2 border-custom-cyan;
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  
+  .status-active {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .status-completed {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .status-cancelled {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  .status-pending {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .status-resolved {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .status-invalid {
+    @apply bg-gray-100 text-gray-800;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-custom-cyan to-custom-teal bg-clip-text text-transparent;
+  }
+  
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-custom-darkGray;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-custom-cyan/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-custom-cyan/70;
+}
+
+/* Loading animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1F2833 25%, #2a3441 50%, #1F2833 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Toast notifications */
+.toast-success {
+  @apply bg-green-500 text-white;
+}
+
+.toast-error {
+  @apply bg-red-500 text-white;
+}
+
+.toast-warning {
+  @apply bg-yellow-500 text-white;
+}
+
+.toast-info {
+  @apply bg-blue-500 text-white;
+}
